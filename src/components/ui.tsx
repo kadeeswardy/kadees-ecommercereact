@@ -2,10 +2,10 @@ import type { ReactNode } from "react";
 import { Link } from "react-router";
 
 export function Stamp({ children }: { children: ReactNode }) {
-  return <span className="inline-block bg-ink px-2 py-1 text-xs font-bold uppercase text-paper">{children}</span>;
+  return <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted">{children}</span>;
 }
 
-export function Empty({ stamp, title, tone = "bg-cobalt" }: { stamp: string; title: string; tone?: string }) {
+export function Empty({ stamp, title, tone = "bg-soft" }: { stamp: string; title: string; tone?: string }) {
   return (
     <section className="mx-auto max-w-xl px-4 py-16">
       <div className={`${tone} p-10`}><Stamp>{stamp}</Stamp></div>

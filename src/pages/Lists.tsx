@@ -11,7 +11,7 @@ export function Wishlist() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-8">
       <title>Saved | Kadees</title>
-      <h1 className="mb-6 text-4xl uppercase">Saved</h1>
+      <h1 className="mb-6 text-4xl">Saved</h1>
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">{saved.map((p) => <ProductCard key={p.id} product={p} />)}</div>
     </div>
   );
@@ -23,9 +23,9 @@ export function Orders() {
   return (
     <div className="mx-auto max-w-2xl px-4 py-8">
       <title>Orders | Kadees</title>
-      <h1 className="mb-6 text-4xl uppercase">Your orders</h1>
+      <h1 className="mb-6 text-4xl">Your orders</h1>
       {orders.map((o) => (
-        <article key={o.id} className="mb-4 bg-tint p-5">
+        <article key={o.id} className="mb-4 bg-soft p-5">
           <Stamp>{o.status}</Stamp>
           <h2 className="my-2">Order {o.id.slice(0, 8)}</h2>
           <ul>{o.lines.map((l) => <li key={`${l.productId}${l.color}${l.size}`}>{l.quantity} × {l.name} ({l.color}, {l.size})</li>)}</ul>

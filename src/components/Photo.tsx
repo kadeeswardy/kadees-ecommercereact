@@ -21,7 +21,7 @@ export function Photo({ product, sizes, eager = false, className = "" }: Props) 
       loading={eager ? "eager" : "lazy"}
       fetchPriority={eager ? "high" : "auto"}
       alt={`${product.name}, ${product.colors[0]!.name}`}
-      className={`aspect-[4/5] bg-tint object-cover ${className}`}
+      className={`aspect-[4/5] bg-soft object-cover ${className}`}
     />
   );
 }

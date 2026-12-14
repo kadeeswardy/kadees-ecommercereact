@@ -22,17 +22,17 @@ function Details({ product }: { product: Product }) {
   };
 
   return (
-    <div className="mx-auto grid max-w-6xl gap-8 px-4 py-8 md:grid-cols-2">
+    <div className="grid gap-8 md:grid-cols-[1.3fr_1fr]">
       <title>{`${product.name} | Kadees`}</title>
       <meta name="description" content={product.description} />
       <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
-      <div className="self-start bg-cobalt p-8">
+      <div className="self-start bg-soft">
         <div style={{ viewTransitionName: "product" }}>
           <Photo product={product} sizes="(min-width: 768px) 500px, 90vw" eager className="w-full" />
         </div>
       </div>
-      <div className="flex flex-col items-start gap-5">
-        <h1 className="text-4xl uppercase">{product.name}</h1>
+      <div className="flex flex-col items-start gap-6 self-start px-4 py-8 md:sticky md:top-16 md:px-10">
+        <h1 className="text-4xl ">{product.name}</h1>
         <p className="text-2xl">{price}</p>
         <Stamp>{size ? `${size} / ${product.material}` : product.material}</Stamp>
         <p>{product.description}</p>
@@ -40,7 +40,7 @@ function Details({ product }: { product: Product }) {
           <legend className="mb-2 font-bold">Color: {color.name}</legend>
           <div className="flex gap-2">
             {product.colors.map((c) => (
-              <button key={c.name} aria-label={c.name} aria-pressed={c === color} onClick={() => setColor(c)} style={{ background: c.hex }} className="size-11 border-2 border-ink aria-pressed:ring-4 aria-pressed:ring-cobalt" />
+              <button key={c.name} aria-label={c.name} aria-pressed={c === color} onClick={() => setColor(c)} style={{ background: c.hex }} className="size-11 border border-line aria-pressed:ring-4 aria-pressed:ring-ink" />
             ))}
           </div>
         </fieldset>
@@ -48,7 +48,7 @@ function Details({ product }: { product: Product }) {
           <legend className="mb-2 font-bold">Size</legend>
           <div className="flex gap-2">
             {sizes.map((s) => (
-              <button key={s} disabled={product.stock[s] === 0} aria-pressed={s === size} onClick={() => setSize(s)} className="size-11 border-2 border-ink font-bold disabled:line-through disabled:opacity-40 aria-pressed:bg-ink aria-pressed:text-paper">{s}</button>
+              <button key={s} disabled={product.stock[s] === 0} aria-pressed={s === size} onClick={() => setSize(s)} className="size-11 border border-line font-bold disabled:line-through disabled:opacity-40 aria-pressed:bg-ink aria-pressed:text-paper">{s}</button>
             ))}
           </div>
         </fieldset>
@@ -63,5 +63,5 @@ function Details({ product }: { product: Product }) {
 export function ProductPage() {
   const { slug } = useParams();
   const product = products.find((p) => p.slug === slug);
-  return product ? <Details key={product.id} product={product} /> : <Empty stamp="Error / 404" title="We can't find that product." tone="bg-tomato" />;
+  return product ? <Details key={product.id} product={product} /> : <Empty stamp="Error / 404" title="We can't find that product." tone="bg-sale" />;
 }

@@ -23,10 +23,10 @@ export function Shop() {
   if (sort) list.sort((a, b) => (a.price[currency] - b.price[currency]) * (sort === "low" ? 1 : -1));
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-8">
+    <div className="py-8">
       <title>Shop | Kadees</title>
-      <h1 className="mb-6 text-4xl uppercase">Shop</h1>
-      <div className="mb-8 grid gap-3 sm:grid-cols-3">
+      <h1 className="mb-6 px-4 text-4xl md:px-10">Shop</h1>
+      <div className="mb-8 grid gap-3 px-4 sm:grid-cols-3 md:px-10">
         <input className="field" type="search" aria-label="Search products" placeholder="Search" value={query} onChange={(e) => update("q", e.target.value)} />
         <select className="field capitalize" aria-label="Category" value={category} onChange={(e) => update("category", e.target.value)}>
           <option value="">All categories</option>
@@ -39,11 +39,11 @@ export function Shop() {
         </select>
       </div>
       {list.length ? (
-        <div className="grid grid-cols-2 gap-x-3 gap-y-8 lg:grid-cols-3 lg:gap-x-6">
+        <div className="grid grid-cols-2 gap-x-px gap-y-6 lg:grid-cols-4">
           {list.map((p) => <ProductCard key={p.id} product={p} />)}
         </div>
       ) : (
-        <div className="bg-tint p-8">
+        <div className="bg-soft p-8">
           <p className="mb-4">Nothing matches that search.</p>
           <button className="btn" onClick={() => setParams({})}>Clear filters</button>
         </div>

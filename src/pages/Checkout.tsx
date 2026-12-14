@@ -33,18 +33,18 @@ export function Checkout() {
   return (
     <div className="mx-auto max-w-xl px-4 py-8">
       <title>Checkout | Kadees</title>
-      <h1 className="mb-6 text-4xl uppercase">Checkout</h1>
+      <h1 className="mb-6 text-4xl">Checkout</h1>
       <Summary lines={lines} currency={currency} />
       <form noValidate onSubmit={handleSubmit((c) => order.mutate(c))} className="mt-6 flex flex-col gap-4">
         {fields.map(([key, label, autoComplete]) => (
           <label key={key} className="font-bold">
             {label}
             <input className="field font-normal" autoComplete={autoComplete} aria-invalid={!!errors[key]} {...register(key)} />
-            {errors[key] && <span role="alert" className="text-sm font-normal text-tomato">{errors[key].message}</span>}
+            {errors[key] && <span role="alert" className="text-sm font-normal text-sale">{errors[key].message}</span>}
           </label>
         ))}
         <p>Payment: cash on delivery.</p>
-        {order.error && <p role="alert" className="text-tomato">{order.error.message}</p>}
+        {order.error && <p role="alert" className="text-sale">{order.error.message}</p>}
         <button className="btn" disabled={order.isPending}>{order.isPending ? "Placing order…" : "Place order"}</button>
       </form>
     </div>
