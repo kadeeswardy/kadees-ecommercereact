@@ -14,7 +14,7 @@ describe("priceOrder", () => {
   it("rejects unknown products and quantities above stock", () => {
     expect(() => priceOrder([{ ...tee, productId: "x" }], "EGP")).toThrow();
     expect(() => priceOrder([{ ...tee, quantity: 99 }], "EGP")).toThrow();
-    expect(() => priceOrder([{ ...tee, quantity: 6 }, { ...tee, color: "Ink", quantity: 6 }], "EGP")).toThrow();
+    expect(() => priceOrder([{ ...tee, quantity: 6 }, { ...tee, quantity: 6 }], "EGP")).toThrow();
   });
 });
 

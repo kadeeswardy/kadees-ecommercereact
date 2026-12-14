@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useParams } from "react-router";
-import { Garment } from "../components/Garment";
+import { Photo } from "../components/Photo";
 import { Empty, Stamp } from "../components/ui";
 import { products, sizes } from "../data/products";
 import { formatMoney } from "../lib/order";
@@ -28,7 +28,7 @@ function Details({ product }: { product: Product }) {
       <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
       <div className="self-start bg-cobalt p-8">
         <div style={{ viewTransitionName: "product" }}>
-          <Garment category={product.category} color={color.hex} label={`${product.name}, ${color.name}`} className="aspect-square w-full" />
+          <Photo product={product} sizes="(min-width: 768px) 500px, 90vw" eager className="w-full" />
         </div>
       </div>
       <div className="flex flex-col items-start gap-5">

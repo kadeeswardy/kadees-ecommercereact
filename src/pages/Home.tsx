@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import { Garment } from "../components/Garment";
+import { Photo } from "../components/Photo";
 import { ProductCard } from "../components/ProductCard";
 import { products } from "../data/products";
 
@@ -11,7 +11,7 @@ export function Home() {
       <meta name="description" content="Tees, shirts, hoodies and trousers for every day." />
       <section className="mx-auto grid max-w-6xl lg:grid-cols-2">
         <Link to={`/product/${hero.slug}`} viewTransition className="bg-cobalt p-8 lg:order-2">
-          <Garment category={hero.category} color={hero.colors[1]!.hex} label={hero.name} className="mx-auto h-64 lg:h-[28rem]" />
+          <Photo product={hero} sizes="(min-width: 1024px) 420px, 80vw" eager className="mx-auto h-80 w-auto lg:h-[32rem]" />
         </Link>
         <div className="flex flex-col items-start justify-center gap-5 px-4 py-10">
           <h1 className="text-5xl uppercase leading-none md:text-7xl">Wear it.<br />Wash it.<br />Repeat.</h1>

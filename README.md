@@ -9,7 +9,7 @@ npm test
 npm run build
 ```
 
-The catalogue in `src/data/products.ts` is demo data, and the product drawings are temporary stand-ins for photos.
+The catalogue in `src/data/products.ts` is demo data. Product photos are free Unsplash photos standing in for real ones.
 
 ## Orders with Firebase
 

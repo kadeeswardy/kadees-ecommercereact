@@ -16,6 +16,8 @@ export interface Product {
   category: Category;
   description: string;
   material: string;
+  /** Unsplash photo id */
+  photo: string;
   price: Money;
   colors: Color[];
   stock: Record<Size, number>;
