@@ -17,10 +17,16 @@ module.exports = {
         xl: "1280px",
       },
       fontFamily: {
+        display: ["Space Grotesk", "sans-serif"],
         bodyFont: ["DM Sans", "sans-serif"],
         titleFont: ["Poppins", "sans-serif"],
       },
       colors: {
+        paper: "#FFF9E8",
+        ink: "#171717",
+        cobalt: "#1749D1",
+        tomato: "#C73520",
+        tint: "#E8EEFF",
         primeColor: "#262626",
         lightText: "#6D6D6D",
       },

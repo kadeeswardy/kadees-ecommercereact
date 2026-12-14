@@ -1,23 +1,20 @@
 import React from "react";
-import Banner from "../../components/Banner/Banner";
-import BannerBottom from "../../components/Banner/BannerBottom";
-import BestSellers from "../../components/home/BestSellers/BestSellers";
-import NewArrivals from "../../components/home/NewArrivals/NewArrivals";
-import Sale from "../../components/home/Sale/Sale";
-import SpecialOffers from "../../components/home/SpecialOffers/SpecialOffers";
-import YearProduct from "../../components/home/YearProduct/YearProduct";
+import Hero from "../../components/home/colorBlock/Hero";
+import ProductSection from "../../components/home/colorBlock/ProductSection";
+import {
+  newArrivals,
+  bestSellers,
+  specialOffers,
+} from "../../components/home/colorBlock/products";
 
 const Home = () => {
   return (
-    <div className="w-full mx-auto">
-      <Banner />
-      <BannerBottom />
+    <div className="w-full bg-paper pb-20 text-ink">
+      <Hero />
       <div className="max-w-container mx-auto px-4">
-        <Sale />
-        <NewArrivals />
-        <BestSellers />
-        <YearProduct />
-        <SpecialOffers />
+        <ProductSection title="New arrivals" products={newArrivals} />
+        <ProductSection title="Bestsellers" products={bestSellers} />
+        <ProductSection title="Special offers" products={specialOffers} />
       </div>
     </div>
   );
