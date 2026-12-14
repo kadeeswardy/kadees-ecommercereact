@@ -1,34 +1,31 @@
-@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@500;700&family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap");
+@import "tailwindcss";
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
-@layer components {
-  .hoverEffect {
-    @apply duration-300 cursor-pointer;
-  }
-  .headerSedenavLi {
-    @apply hover:underline underline-offset-2 cursor-pointer text-gray-300 hover:text-white;
-  }
+@theme {
+  --color-paper: #fff9e8;
+  --color-ink: #171717;
+  --color-cobalt: #1749d1;
+  --color-tomato: #c73520;
+  --color-tint: #e8eeff;
+  --font-sans: "DM Sans", sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
 }
 
-/* ============= NavLink active Start here ============== */
-nav .active li {
-  color: black;
-  font-weight: 600;
-  text-decoration: 1px underline black;
+@layer base {
+  body { @apply bg-paper font-sans text-ink; }
+  h1, h2, h3 { @apply font-display font-bold; }
+  :focus-visible { outline: 3px solid var(--color-cobalt); outline-offset: 2px; }
+  button { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
 }
 
-@media screen and (max-width: 665px) {
-  nav .active li {
-    color: white;
-    font-weight: 600;
-    text-decoration: 1px underline white;
-  }
+@utility btn {
+  @apply inline-flex min-h-11 items-center justify-center bg-ink px-6 font-bold text-paper transition-colors duration-200 hover:bg-cobalt disabled:bg-ink/40;
 }
 
-.scrollbar-hide::-webkit-scrollbar {
-  display: none;
+@utility field {
+  @apply min-h-11 w-full border-2 border-ink bg-transparent px-3;
 }
-/* ============= NavLink active End here ================ */
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
