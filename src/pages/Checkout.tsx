@@ -1,3 +1,4 @@
+import { brand } from "../data/brand";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
@@ -32,7 +33,7 @@ export function Checkout() {
 
   return (
     <div className="mx-auto max-w-xl px-4 py-8">
-      <title>Checkout | Kadees</title>
+      <title>{`Checkout | ${brand.name}`}</title>
       <h1 className="mb-6 text-4xl">Checkout</h1>
       <Summary lines={lines} currency={currency} />
       <form noValidate onSubmit={handleSubmit((c) => order.mutate(c))} className="mt-6 flex flex-col gap-4">

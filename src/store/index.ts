@@ -54,7 +54,7 @@ export const useStore = create<Store>()(
       completeOrder: (order) => set(({ orders }) => ({ orders: [order, ...orders], lines: [] })),
     }),
     {
-      name: "kadees-v2",
+      name: "sahel-v1",
       partialize: ({ currency, lines, wishlist, orders }) => ({ currency, lines, wishlist, orders }),
       merge: (saved, current) => {
         const state = { ...current, ...(saved as Partial<Store>) };

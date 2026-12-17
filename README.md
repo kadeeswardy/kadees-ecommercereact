@@ -1,4 +1,4 @@
-# Kadees Store
+# Sahel
 
 React 19, TypeScript, Vite, Tailwind CSS 4, React Router, Zustand, TanStack Query, React Hook Form, Zod, Motion.
 

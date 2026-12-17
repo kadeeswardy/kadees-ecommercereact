@@ -1,3 +1,4 @@
+import { brand } from "../data/brand";
 import { Link } from "react-router";
 import { BagLines } from "../components/BagLines";
 import { Empty } from "../components/ui";
@@ -25,7 +26,7 @@ export function Cart() {
   if (!lines.length) return <Empty stamp="Bag / 0 items" title="Your bag is empty." />;
   return (
     <div className="mx-auto max-w-2xl px-4 py-8">
-      <title>Bag | Kadees</title>
+      <title>{`Bag | ${brand.name}`}</title>
       <h1 className="text-4xl">Your bag</h1>
       <BagLines />
       <Summary lines={lines} currency={currency} />

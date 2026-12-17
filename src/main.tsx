@@ -24,7 +24,7 @@ const router = createBrowserRouter([
       { path: "/checkout", element: <Checkout /> },
       { path: "/wishlist", element: <Wishlist /> },
       { path: "/orders", element: <Orders /> },
-      { path: "*", element: <Empty stamp="Error / 404" title="This page doesn't exist." tone="bg-sale" /> },
+      { path: "*", element: <Empty stamp="Error / 404" title="This page doesn't exist." tone="bg-sale text-paper" /> },
     ],
   },
 ]);

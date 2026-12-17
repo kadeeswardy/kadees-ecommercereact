@@ -1,54 +1,79 @@
+import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { useRef } from "react";
 import { Link } from "react-router";
 import { Photo } from "../components/Photo";
 import { ProductCard } from "../components/ProductCard";
 import { Reveal } from "../components/Reveal";
+import { ScrollText } from "../components/ScrollText";
+import { brand } from "../data/brand";
 import { categories, products } from "../data/products";
 
-const find = (id: string) => products.find((p) => p.id === id)!;
-const covers = [
-  { product: find("shirt-01"), label: "Layers", to: "/shop?category=shirts" },
-  { product: find("hoodie-01"), label: "Hoodies", to: "/shop?category=hoodies" },
-];
+const headline = ["Easy", "clothes", "for", "hot", "days."];
+const hero = products.find((p) => p.id === "hoodie-01")!;
+const cover = (category: string) => products.find((p) => p.category === category)!;
 
 export function Home() {
+  const ref = useRef<HTMLElement>(null);
+  const reduced = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
+  const y = useTransform(scrollYProgress, [0, 1], ["0%", reduced ? "0%" : "14%"]);
+
   return (
     <>
-      <title>Kadees | Everyday clothing</title>
+      <title>{`${brand.name} | ${brand.tagline}`}</title>
       <meta name="description" content="Tees, shirts, hoodies and trousers for every day." />
 
-      <section className="relative grid h-[80svh] min-h-[32rem] md:grid-cols-2">
-        {covers.map(({ product, label, to }, i) => (
-          <Link key={to} to={to} viewTransition className={`group relative overflow-hidden ${i ? "hidden md:block" : ""}`}>
-            <Photo product={product} sizes="(min-width: 768px) 50vw, 100vw" eager className="absolute inset-0 h-full w-full transition-transform duration-300 group-hover:scale-105 motion-reduce:transform-none" />
-            <span className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
-            <span className="absolute bottom-4 right-4 hidden text-xs font-semibold uppercase tracking-[0.18em] text-white md:block">{label}</span>
-          </Link>
-        ))}
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 px-4 pb-12 text-white md:px-10">
-          <Reveal>
-            <h1 className="text-5xl md:text-7xl">Everyday, made simple.</h1>
-            <Link to="/shop" viewTransition className="pointer-events-auto mt-6 inline-flex min-h-12 items-center bg-white px-10 text-xs font-semibold uppercase tracking-[0.18em] text-black">Shop the collection</Link>
-          </Reveal>
+      <section ref={ref} className="grid lg:min-h-[44rem] lg:grid-cols-2">
+        <Link to={`/product/${hero.slug}`} viewTransition className="relative block h-[62svh] overflow-hidden bg-soft lg:h-auto lg:order-2">
+          <motion.div style={{ y, scale: 1.16 }} className="absolute inset-0">
+            <Photo product={hero} sizes="(min-width: 1024px) 50vw, 100vw" eager className="h-full w-full" />
+          </motion.div>
+        </Link>
+        <div className="flex flex-col justify-end gap-8 bg-sea px-4 py-10 text-paper md:px-10 lg:py-16">
+          <h1 className="text-[clamp(3.5rem,10vw,7.5rem)] leading-[0.9]">
+            {headline.map((word, i) => (
+              <span key={i} className="mr-[0.2em] inline-block overflow-hidden align-bottom">
+                <motion.span className="inline-block" initial={{ y: "105%" }} animate={{ y: 0 }} transition={{ duration: 0.5, delay: 0.1 + i * 0.08, ease: [0.22, 1, 0.36, 1] }}>{word}</motion.span>
+              </span>
+            ))}
+          </h1>
+          <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
+            <Link to="/shop" viewTransition className="group inline-flex min-h-12 items-center gap-3 bg-paper px-8 text-xs font-semibold uppercase tracking-[0.18em] text-ink transition-colors duration-200 hover:bg-soft">
+              Shop the collection <span aria-hidden className="transition-transform duration-200 group-hover:translate-x-1">→</span>
+            </Link>
+            <p className="max-w-52 text-sm text-paper/80">Tees, shirts, hoodies and trousers.</p>
+          </div>
         </div>
       </section>
 
-      <section className="pt-16">
-        <div className="flex items-end justify-between px-4 pb-6 md:px-10">
-          <h2 className="text-3xl md:text-4xl">New in</h2>
+      <section className="px-4 py-24 md:px-10">
+        <ScrollText text="Simple cuts. Easy colors. Made to be worn on repeat." className="mx-auto max-w-5xl font-display text-4xl font-medium leading-[1.1] tracking-tight md:text-7xl" />
+      </section>
+
+      <section className="px-4 md:px-10">
+        <div className="mb-8 flex items-end justify-between">
+          <h2 className="text-4xl md:text-6xl">The collection</h2>
           <Link to="/shop" viewTransition className="py-2 text-sm underline underline-offset-4">View all</Link>
         </div>
-        <div className="grid grid-cols-2 gap-x-px gap-y-6 lg:grid-cols-4">
-          {products.slice(0, 4).map((p, i) => <Reveal key={p.id} delay={i * 0.06}><ProductCard product={p} /></Reveal>)}
+        <div className="grid grid-cols-2 gap-x-3 gap-y-8 lg:grid-cols-3 lg:gap-x-6">
+          {products.map((p, i) => (
+            <Reveal key={p.id} delay={(i % 3) * 0.08} className={i % 3 === 1 ? "lg:mt-16" : ""}>
+              <ProductCard product={p} />
+            </Reveal>
+          ))}
         </div>
       </section>
 
-      <nav aria-label="Categories" className="mx-auto max-w-4xl px-4 py-20">
+      <nav aria-label="Categories" className="mx-auto mt-28 max-w-5xl px-4">
         <ul className="divide-y divide-line border-y border-line">
           {categories.map((category) => (
             <li key={category}>
-              <Link to={`/shop?category=${category}`} viewTransition className="group flex items-center justify-between py-6 text-3xl font-light capitalize md:text-5xl">
-                <span className="transition-transform duration-200 group-hover:translate-x-3">{category}</span>
-                <span aria-hidden className="text-2xl">→</span>
+              <Link to={`/shop?category=${category}`} viewTransition className="group relative flex items-center justify-between py-7 font-display text-4xl font-medium capitalize md:text-7xl">
+                <span className="transition-transform duration-300 group-hover:translate-x-4 motion-reduce:transform-none">{category}</span>
+                <span className="hidden w-24 translate-x-6 opacity-0 transition duration-300 group-hover:translate-x-0 group-hover:opacity-100 md:block">
+                  <Photo product={cover(category)} sizes="96px" className="w-full" />
+                </span>
+                <span aria-hidden className="text-3xl md:hidden">→</span>
               </Link>
             </li>
           ))}

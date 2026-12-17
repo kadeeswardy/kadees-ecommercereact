@@ -1,18 +1,20 @@
 @import "tailwindcss";
 
 @theme {
-  --color-paper: #ffffff;
-  --color-ink: #111111;
-  --color-muted: #6b6b6b;
-  --color-line: #e4e2de;
-  --color-soft: #f4f3f1;
+  --color-paper: #faf8f4;
+  --color-ink: #121212;
+  --color-sea: #0e4a56;
+  --color-muted: #6b665c;
+  --color-line: #ddd6c8;
+  --color-soft: #ece4d6;
   --color-sale: #b42318;
   --font-sans: "Manrope", sans-serif;
+  --font-display: "Bricolage Grotesque", sans-serif;
 }
 
 @layer base {
   body { @apply bg-paper font-sans text-ink; }
-  h1, h2 { @apply font-light tracking-tight; }
+  h1, h2 { @apply font-display font-medium tracking-tight; }
   h3 { @apply font-medium; }
   :focus-visible { outline: 3px solid var(--color-ink); outline-offset: 2px; }
   button { cursor: pointer; }
@@ -26,6 +28,8 @@
 @utility field {
   @apply min-h-11 w-full border border-line bg-paper px-3;
 }
+
+::view-transition-group(*) { animation-duration: 0.3s; }
 
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }

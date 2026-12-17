@@ -1,3 +1,4 @@
+import { brand } from "../data/brand";
 import { ProductCard } from "../components/ProductCard";
 import { Empty, Stamp } from "../components/ui";
 import { products } from "../data/products";
@@ -10,7 +11,7 @@ export function Wishlist() {
   if (!saved.length) return <Empty stamp="Saved / 0" title="Nothing saved yet." />;
   return (
     <div className="mx-auto max-w-6xl px-4 py-8">
-      <title>Saved | Kadees</title>
+      <title>{`Saved | ${brand.name}`}</title>
       <h1 className="mb-6 text-4xl">Saved</h1>
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">{saved.map((p) => <ProductCard key={p.id} product={p} />)}</div>
     </div>
@@ -22,7 +23,7 @@ export function Orders() {
   if (!orders.length) return <Empty stamp="Orders / 0" title="No orders yet." />;
   return (
     <div className="mx-auto max-w-2xl px-4 py-8">
-      <title>Orders | Kadees</title>
+      <title>{`Orders | ${brand.name}`}</title>
       <h1 className="mb-6 text-4xl">Your orders</h1>
       {orders.map((o) => (
         <article key={o.id} className="mb-4 bg-soft p-5">

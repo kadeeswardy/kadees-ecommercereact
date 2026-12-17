@@ -1,3 +1,4 @@
+import { brand } from "../data/brand";
 import { useSearchParams } from "react-router";
 import { ProductCard } from "../components/ProductCard";
 import { categories, products } from "../data/products";
@@ -24,7 +25,7 @@ export function Shop() {
 
   return (
     <div className="py-8">
-      <title>Shop | Kadees</title>
+      <title>{`Shop | ${brand.name}`}</title>
       <h1 className="mb-6 px-4 text-4xl md:px-10">Shop</h1>
       <div className="mb-8 grid gap-3 px-4 sm:grid-cols-3 md:px-10">
         <input className="field" type="search" aria-label="Search products" placeholder="Search" value={query} onChange={(e) => update("q", e.target.value)} />
@@ -39,7 +40,7 @@ export function Shop() {
         </select>
       </div>
       {list.length ? (
-        <div className="grid grid-cols-2 gap-x-px gap-y-6 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-x-3 gap-y-8 px-4 md:px-10 lg:grid-cols-3 lg:gap-x-6">
           {list.map((p) => <ProductCard key={p.id} product={p} />)}
         </div>
       ) : (

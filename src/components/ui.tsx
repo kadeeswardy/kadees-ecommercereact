@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { Link } from "react-router";
 
 export function Stamp({ children }: { children: ReactNode }) {
-  return <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted">{children}</span>;
+  return <span className="text-[11px] font-semibold uppercase tracking-[0.18em] opacity-70">{children}</span>;
 }
 
 export function Empty({ stamp, title, tone = "bg-soft" }: { stamp: string; title: string; tone?: string }) {
