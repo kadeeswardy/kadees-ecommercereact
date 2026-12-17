@@ -5,96 +5,153 @@ import { motion } from "framer-motion";
 
 const Banner = () => {
   const [dotActive, setDocActive] = useState(0);
-  
-  const slides = [
+
+  const bannerImages = [
     {
-      img: "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?q=80&w=1470&auto=format&fit=crop",
-      title: "Kadees Luxury Living",
-      subtitle: "Exclusive Modern Furniture 2026",
-      link: "/shop"
+      url: "https://images.unsplash.com/photo-1551431009-381d36ac3a14?q=80&w=1920&auto=format&fit=crop",
+      eyebrow: "Cutting Edge Technology",
+      title: "Next-Gen Smartphones Revolution",
+      subtitle: "Discover the future of mobile technology with groundbreaking features and AI innovations",
+      cta: "Explore Now",
     },
     {
-      img: "https://images.unsplash.com/photo-1524758631624-e2822e304c36?q=80&w=1470&auto=format&fit=crop",
-      title: "Elegant Workspace",
-      subtitle: "Upgrade your office with Kadees",
-      link: "/shop"
+      url: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1920&auto=format&fit=crop",
+      eyebrow: "Premium Devices",
+      title: "Professional-Grade Computing Power",
+      subtitle: "Ultra-thin design meets exceptional performance for creators and professionals",
+      cta: "Learn More",
     },
     {
-      img: "https://images.unsplash.com/photo-1505691938895-1758d7feb511?q=80&w=1470&auto=format&fit=crop",
-      title: "Cozy Bedrooms",
-      subtitle: "Comfort meets Style",
-      link: "/shop"
-    }
+      url: "https://images.unsplash.com/photo-1484704849700-f032a568e944?q=80&w=1920&auto=format&fit=crop",
+      eyebrow: "Audio Innovation",
+      title: "Immersive Sound Experience",
+      subtitle: "Feel the music like never before with premium audio quality and noise cancellation",
+      cta: "Shop Collection",
+    },
   ];
 
   const settings = {
     dots: true,
     infinite: true,
     autoplay: true,
+    autoplaySpeed: 5000,
+    speed: 800,
     slidesToShow: 1,
     slidesToScroll: 1,
     arrows: false,
-    beforeChange: (prev, next) => {
-      setDocActive(next);
-    },
+    beforeChange: (prev, next) => setDocActive(next),
     appendDots: (dots) => (
-      <div style={{ position: "absolute", top: "50%", left: "7%", transform: "translateY(-50%)" }}>
-        <ul style={{ margin: "0px" }}> {dots} </ul>
+      <div
+        style={{
+          position: "absolute",
+          bottom: "28px",
+          left: "50%",
+          transform: "translateX(-50%)",
+          zIndex: 10,
+        }}
+      >
+        <ul style={{ margin: 0, display: "flex", gap: "8px" }}>{dots}</ul>
       </div>
     ),
     customPaging: (i) => (
       <div
-        style={
-          i === dotActive
-            ? { width: "30px", color: "#b45309", borderRight: "3px #b45309 solid", padding: "8px 0", cursor: "pointer", fontWeight: "bold" }
-            : { width: "30px", color: "transparent", borderRight: "3px white solid", padding: "8px 0", cursor: "pointer" }
-        }
-      >
-        0{i + 1}
-      </div>
+        style={{
+          width: i === dotActive ? "28px" : "8px",
+          height: "4px",
+          borderRadius: "2px",
+          background: i === dotActive ? "#ffffff" : "rgba(255,255,255,0.4)",
+          transition: "all 0.3s ease",
+          cursor: "pointer",
+        }}
+      />
     ),
   };
 
+  // إعدادات انيميشن تتابع ظهور العناصر (Stagger Container)
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.15,
+        delayChildren: 0.2,
+      },
+    },
+  };
+
+  // إعدادات انيميشن كل عنصر (Slide Up & Fade In)
+  const itemVariants = {
+    hidden: { opacity: 0, y: 35 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: 0.6, ease: [0.25, 1, 0.5, 1] },
+    },
+  };
+
   return (
-    <div className="w-full bg-white relative">
+    <div className="w-full bg-white">
       <Slider {...settings}>
-        {slides.map((slide, index) => (
-          <Link key={index} to={slide.link}>
-            <div className="relative w-full h-[400px] md:h-[600px]">
-              <img 
-                src={slide.img} 
-                alt={slide.title}
-                className="w-full h-full object-cover" 
+        {bannerImages.map((img, index) => (
+          <div key={index}>
+            <div className="w-full h-[360px] sm:h-[460px] md:h-[600px] relative overflow-hidden group">
+              {/* Background image with Subtle Zoom Animation on Hover */}
+              <img
+                className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
+                src={img.url}
+                alt={img.title}
               />
-              
-              <div className="absolute top-0 left-0 w-full h-full bg-black/30 flex flex-col justify-center px-[10%]">
-                 <motion.h1 
-                   initial={{ opacity: 0, x: -20 }}
-                   whileInView={{ opacity: 1, x: 0 }}
-                   transition={{ duration: 0.5 }}
-                   className="text-4xl md:text-6xl font-bold text-white mb-4"
-                 >
-                    {slide.title}
-                 </motion.h1>
-                 <motion.p 
-                   initial={{ opacity: 0, x: -20 }}
-                   whileInView={{ opacity: 1, x: 0 }}
-                   transition={{ duration: 0.5, delay: 0.2 }}
-                   className="text-lg md:text-2xl text-brandGold font-medium"
-                 >
-                    {slide.subtitle}
-                 </motion.p>
-                 <motion.button 
-                   initial={{ opacity: 0, y: 20 }}
-                   whileInView={{ opacity: 1, y: 0 }}
-                   transition={{ duration: 0.5, delay: 0.4 }}
-                   className="mt-8 bg-brandGold text-white w-40 h-12 rounded-sm hover:bg-white hover:text-primeColor duration-300 font-bold"
-                 >
-                    Shop Now
-                 </motion.button>
+
+              {/* Dark gradient for text legibility */}
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/10" />
+              <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/20 to-transparent" />
+
+              {/* Animated Content Container */}
+              <div className="absolute inset-0 flex flex-col justify-end sm:justify-center items-start px-6 sm:px-12 md:px-20 pb-14 sm:pb-0">
+                {/* إعادة تشغيل الانيميشن عند السلايد النشط فقط عبر key={dotActive} */}
+                {dotActive === index && (
+                  <motion.div
+                    key={dotActive}
+                    variants={containerVariants}
+                    initial="hidden"
+                    animate="visible"
+                    className="max-w-xl"
+                  >
+                    <motion.span
+                      variants={itemVariants}
+                      className="inline-block text-white/80 uppercase tracking-[0.2em] text-[11px] sm:text-xs font-semibold mb-3 sm:mb-4 bg-white/10 backdrop-blur-md px-3 py-1 rounded-full border border-white/10"
+                    >
+                      {img.eyebrow}
+                    </motion.span>
+
+                    <motion.h2
+                      variants={itemVariants}
+                      className="text-white text-2xl sm:text-4xl md:text-6xl font-semibold leading-[1.1] mb-3 sm:mb-5 drop-shadow-sm"
+                    >
+                      {img.title}
+                    </motion.h2>
+
+                    <motion.p
+                      variants={itemVariants}
+                      className="text-gray-200 text-sm sm:text-lg mb-6 sm:mb-8 max-w-md leading-relaxed"
+                    >
+                      {img.subtitle}
+                    </motion.p>
+
+                    <motion.div variants={itemVariants}>
+                      <Link
+                        to="/offer"
+                        className="inline-flex items-center gap-2 bg-white text-gray-900 font-medium px-6 sm:px-8 py-3 sm:py-3.5 rounded-full text-sm sm:text-base hover:bg-gray-100 hover:gap-3 transition-all duration-300 shadow-xl hover:shadow-2xl hover:scale-105 active:scale-95"
+                      >
+                        {img.cta}
+                        <span aria-hidden="true">&rarr;</span>
+                      </Link>
+                    </motion.div>
+                  </motion.div>
+                )}
               </div>
             </div>
-          </Link>
+          </div>
         ))}
       </Slider>
     </div>
