@@ -22,6 +22,7 @@ import Offer from "./pages/Offer/Offer";
 import Payment from "./pages/payment/Payment";
 import ProductDetails from "./pages/ProductDetails/ProductDetails";
 import Shop from "./pages/Shop/Shop";
+import PageTransition from "./components/designLayouts/PageTransition";
 
 const Layout = () => {
   return (
@@ -30,7 +31,9 @@ const Layout = () => {
       <HeaderBottom />
       <SpecialCase />
       <ScrollRestoration />
-      <Outlet />
+      <PageTransition>
+        <Outlet />
+      </PageTransition>
       <Footer />
       <FooterBottom />
     </div>
@@ -52,8 +55,8 @@ const router = createBrowserRouter(
         <Route path="/cart" element={<Cart />}></Route>
         <Route path="/paymentgateway" element={<Payment />}></Route>
       </Route>
-      <Route path="/signup" element={<SignUp />}></Route>
-      <Route path="/signin" element={<SignIn />}></Route>
+      <Route path="/signup" element={<PageTransition><SignUp /></PageTransition>}></Route>
+      <Route path="/signin" element={<PageTransition><SignIn /></PageTransition>}></Route>
     </Route>
   )
 );

@@ -34,7 +34,7 @@ const Header = () => {
           <Link to="/">
             <div>
               <h2 className="text-2xl font-bold font-titleFont tracking-wider text-black">
-                KADEES<span className="text-blue-600">.</span>
+                Tech<span className="text-cyan-500">Pulse</span>
               </h2>
             </div>
           </Link>

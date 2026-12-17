@@ -1,0 +1,15 @@
+{
+  "files": {
+    "main.css": "/static/css/main.f6c06970.css",
+    "main.js": "/static/js/main.9ead7a3c.js",
+    "static/media/payment.png": "/static/media/payment.3e00cc601c9e7fc1e7d3.png",
+    "static/media/emptyCart.png": "/static/media/emptyCart.230e4848b62fb3cab325.png",
+    "index.html": "/index.html",
+    "main.f6c06970.css.map": "/static/css/main.f6c06970.css.map",
+    "main.9ead7a3c.js.map": "/static/js/main.9ead7a3c.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.f6c06970.css",
+    "static/js/main.9ead7a3c.js"
+  ]
+}

@@ -11,6 +11,9 @@
   .headerSedenavLi {
     @apply hover:underline underline-offset-2 cursor-pointer text-gray-300 hover:text-white;
   }
+  .store-button {
+    @apply inline-flex items-center justify-center rounded-md bg-primeColor px-6 py-2.5 font-semibold text-white transition duration-300 hover:-translate-y-0.5 hover:bg-cyan-600 hover:shadow-lg active:translate-y-0;
+  }
 }
 
 /* ============= NavLink active Start here ============== */
@@ -32,3 +35,15 @@ nav .active li {
   display: none;
 }
 /* ============= NavLink active End here ================ */
+
+html { scroll-behavior: smooth; }
+::selection { background: #06b6d4; color: #fff; }
+.page-transition { min-height: 60vh; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

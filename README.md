@@ -1,21 +1,22 @@
-# Kadees Shopping 🛍️
-### *Experience the Better*
+# TechPulse Shopping 💻
+### *Where Innovation Meets Affordability*
 
-A modern, fully responsive e-commerce frontend built with React.js — featuring smooth animations, persistent cart state, and a clean shopping experience.
+A modern, fully responsive e-commerce frontend for premium electronics, built with React.js — featuring smooth animations, persistent cart state, advanced product filtering, and a seamless shopping experience for tech enthusiasts.
 
-🔗 **Live Demo:** [kadees-ecommercereact.vercel.app](https://kadees-ecommercereact.vercel.app)
-📂 **Repository:** [github.com/kadees/kadees-ecommercereact](https://github.com/kadees/kadees-ecommercereact)
+🔗 **Live Demo:** [techpulse-ecommerce.vercel.app](https://techpulse-ecommerce.vercel.app)
+📂 **Repository:** [github.com/techpulse/techpulse-ecommercereact](https://github.com/techpulse/techpulse-ecommercereact)
 
 ---
 
 ## Features
 
-- 🛒 **Shopping Cart** — Add, remove, and update quantities with real-time total calculation
-- 🔍 **Product Browsing** — Browse and filter products with a clean, intuitive UI
-- 💾 **Persistent State** — Cart data saved across sessions using `redux-persist`
-- 🎨 **Smooth Animations** — Page transitions and UI interactions powered by Framer Motion
-- 📱 **Fully Responsive** — Works seamlessly on mobile, tablet, and desktop
+- 🛒 **Smart Shopping Cart** — Add, remove, and update quantities with real-time total calculation and persistent state
+- 🔍 **Advanced Product Search** — Search and filter electronics by category, brand, price, and specifications
+- 💾 **Persistent State** — Cart data and user preferences saved across sessions using `redux-persist`
+- 🎨 **Premium Animations** — Smooth page transitions and interactive UI elements powered by Framer Motion
+- 📱 **Fully Responsive** — Optimized for mobile, tablet, and desktop devices
 - 🧭 **Multi-page Navigation** — Client-side routing with React Router DOM v6
+- ⚡ **High Performance** — Optimized images, lazy loading, and efficient rendering
 
 ---
 
@@ -24,12 +25,13 @@ A modern, fully responsive e-commerce frontend built with React.js — featuring
 | Technology | Purpose |
 |---|---|
 | **React.js** | UI framework |
-| **Redux Toolkit** | Global state management |
-| **redux-persist** | Cart persistence across sessions |
-| **React Router DOM v6** | Client-side routing |
-| **Tailwind CSS** | Styling and responsive design |
-| **Framer Motion** | Animations and transitions |
-| **react-slick** | Product carousel/slider |
+| **Redux Toolkit** | Global state management for cart and products |
+| **redux-persist** | Cart persistence across browser sessions |
+| **React Router DOM v6** | Client-side routing and navigation |
+| **Tailwind CSS** | Responsive design and styling |
+| **Framer Motion** | Smooth animations and transitions |
+| **react-slick** | Product carousel and image slider |
+| **Unsplash API** | High-quality product images |
 
 ---
 
@@ -45,7 +47,7 @@ Make sure you have the following installed:
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/kadees/kadees-ecommercereact.git
+git clone https://github.com/techpulse/techpulse-ecommercereact.git
 
 # 2. Navigate into the project
 cd kadees-ecommercereact
