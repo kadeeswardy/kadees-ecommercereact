@@ -5,13 +5,15 @@ export const views: View[] = ["front", "right", "back", "left"];
 
 export const slugify = (value: string) => value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
-const photoFiles = import.meta.glob("../assets/photos/*/*/*.{webp,jpg,jpeg,png,avif}", { eager: true, query: "?url", import: "default" }) as Record<string, string>;
+const photoFiles = import.meta.glob("../assets/photos/**/*.{webp,jpg,jpeg,png,avif}", { eager: true, query: "?url", import: "default" }) as Record<string, string>;
 const renderFiles = import.meta.glob("../assets/renders/*.webp", { eager: true, query: "?url", import: "default" }) as Record<string, string>;
 
 const photos = new Map<string, string>();
 for (const [path, url] of Object.entries(photoFiles)) {
-  const match = /photos\/([^/]+)\/([^/]+)\/([^/.]+)\.\w+$/.exec(path);
-  if (match) photos.set(`${match[1]}/${match[2]}/${match[3]}`, url);
+  const byColor = /photos\/([^/]+)\/([^/]+)\/([^/.]+)\.\w+$/.exec(path);
+  if (byColor) photos.set(`${byColor[1]}/${byColor[2]}/${byColor[3]}`, url);
+  const shared = /photos\/([^/]+)\/([^/.]+)\.\w+$/.exec(path);
+  if (shared) photos.set(`${shared[1]}/any/${shared[2]}`, url);
 }
 
 const renders = new Map<string, string>();
@@ -24,14 +26,19 @@ for (const [path, url] of Object.entries(renderFiles)) {
 export function photosFor(slug: string, color: string): Partial<Record<View, string>> {
   const found: Partial<Record<View, string>> = {};
   for (const view of views) {
-    const url = photos.get(`${slug}/${slugify(color)}/${view}`);
+    const url = photos.get(`${slug}/${slugify(color)}/${view}`) ?? photos.get(`${slug}/any/${view}`);
     if (url) found[view] = url;
   }
   return found;
 }
 
+/** A real photo for this colour (or shared by all colours of the product), if one was added. */
+export function photoFor(slug: string, color: string, view: View = "front"): string | undefined {
+  return photos.get(`${slug}/${slugify(color)}/${view}`) ?? photos.get(`${slug}/any/${view}`);
+}
+
 /** The best available picture: a real photo first, then the generated render. */
 export function imageFor(slug: string, color: string, view: View = "front"): string | undefined {
   const key = (v: View) => `${slug}/${slugify(color)}/${v}`;
-  return photos.get(key(view)) ?? renders.get(key(view)) ?? photos.get(key("front")) ?? renders.get(key("front"));
+  return photoFor(slug, color, view) ?? renders.get(key(view)) ?? photoFor(slug, color, "front") ?? renders.get(key("front"));
 }
