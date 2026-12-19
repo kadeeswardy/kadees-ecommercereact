@@ -11,9 +11,11 @@ import { Checkout } from "./pages/Checkout";
 import { Home } from "./pages/Home";
 import { Orders, Wishlist } from "./pages/Lists";
 import { ProductPage } from "./pages/ProductPage";
+import { Render } from "./pages/Render";
 import { Shop } from "./pages/Shop";
 
 const router = createBrowserRouter([
+  { path: "/__render", element: <Render /> },
   {
     element: <Layout />,
     children: [

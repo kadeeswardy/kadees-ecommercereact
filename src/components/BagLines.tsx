@@ -1,6 +1,6 @@
 import { findLine, formatMoney } from "../lib/order";
 import { useStore } from "../store";
-import { Photo } from "./Photo";
+import { ProductImage } from "./ProductImage";
 import { Stamp } from "./ui";
 
 export function BagLines() {
@@ -14,7 +14,7 @@ export function BagLines() {
         return (
           <li key={`${line.productId}-${line.color}-${line.size}`} className="flex gap-3 py-4">
             <div className="h-24 w-20 shrink-0 bg-soft">
-              <Photo product={product} sizes="80px" className="h-full w-full" />
+              <ProductImage product={product} color={color.name} className="h-full w-full !aspect-auto" />
             </div>
             <div className="flex-1">
               <p className="font-bold">{product.name}</p>

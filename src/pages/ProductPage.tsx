@@ -1,20 +1,21 @@
 import { useEffect, useState } from "react";
-import { useParams } from "react-router";
-import { Photo } from "../components/Photo";
+import { useParams, useSearchParams } from "react-router";
+import { ProductViewer } from "../components/ProductViewer";
 import { ProductCard } from "../components/ProductCard";
 import { Empty, Stamp } from "../components/ui";
 import { brand } from "../data/brand";
 import { products, sizes } from "../data/products";
 import { formatMoney } from "../lib/order";
 import { useStore } from "../store";
-import type { Product, Size } from "../types";
+import type { Color, Product, Size } from "../types";
 
 function Details({ product }: { product: Product }) {
   const { currency, add, wishlist, toggleWish } = useStore();
-  const [color, setColor] = useState(product.colors[0]!);
+  const [params, setParams] = useSearchParams();
+  const color = product.colors.find((c) => c.name === params.get("color")) ?? product.colors[0]!;
+  const setColor = (c: Color) => setParams((prev) => { prev.set("color", c.name); return prev; }, { replace: true });
   const [size, setSize] = useState<Size | null>(null);
   const [added, setAdded] = useState(false);
-  const [origin, setOrigin] = useState("50% 50%");
   const saved = wishlist.includes(product.id);
   const price = formatMoney(product.price[currency], currency);
   const more = products.filter((p) => p.id !== product.id).slice(0, 3);
@@ -46,17 +47,7 @@ function Details({ product }: { product: Product }) {
       <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
       <div className="grid gap-8 md:grid-cols-[1.3fr_1fr]">
         <div style={{ viewTransitionName: "product" }} className="self-start">
-          <div
-            className="group overflow-hidden md:cursor-zoom-in"
-            onMouseMove={(e) => {
-              const box = e.currentTarget.getBoundingClientRect();
-              setOrigin(`${((e.clientX - box.left) / box.width) * 100}% ${((e.clientY - box.top) / box.height) * 100}%`);
-            }}
-          >
-            <div style={{ transformOrigin: origin }} className="transition-transform duration-300 ease-out md:group-hover:scale-150 motion-reduce:transform-none">
-              <Photo product={product} sizes="(min-width: 768px) 55vw, 100vw" eager className="w-full" />
-            </div>
-          </div>
+          <ProductViewer product={product} color={color} />
         </div>
         <div className="flex flex-col items-start gap-6 self-start px-4 py-8 md:sticky md:top-24 md:px-10">
           <Stamp>{size ? `${size} / ${product.material}` : product.material}</Stamp>

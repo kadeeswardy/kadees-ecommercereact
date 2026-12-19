@@ -1,0 +1,37 @@
+/// <reference types="vite/client" />
+import type { View } from "../types";
+
+export const views: View[] = ["front", "right", "back", "left"];
+
+export const slugify = (value: string) => value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+const photoFiles = import.meta.glob("../assets/photos/*/*/*.{webp,jpg,jpeg,png,avif}", { eager: true, query: "?url", import: "default" }) as Record<string, string>;
+const renderFiles = import.meta.glob("../assets/renders/*.webp", { eager: true, query: "?url", import: "default" }) as Record<string, string>;
+
+const photos = new Map<string, string>();
+for (const [path, url] of Object.entries(photoFiles)) {
+  const match = /photos\/([^/]+)\/([^/]+)\/([^/.]+)\.\w+$/.exec(path);
+  if (match) photos.set(`${match[1]}/${match[2]}/${match[3]}`, url);
+}
+
+const renders = new Map<string, string>();
+for (const [path, url] of Object.entries(renderFiles)) {
+  const match = /renders\/([^/]+)__([^/]+)__([^/.]+)\.webp$/.exec(path);
+  if (match) renders.set(`${match[1]}/${match[2]}/${match[3]}`, url);
+}
+
+/** Real photos for one colour, keyed by view. Empty when none were added. */
+export function photosFor(slug: string, color: string): Partial<Record<View, string>> {
+  const found: Partial<Record<View, string>> = {};
+  for (const view of views) {
+    const url = photos.get(`${slug}/${slugify(color)}/${view}`);
+    if (url) found[view] = url;
+  }
+  return found;
+}
+
+/** The best available picture: a real photo first, then the generated render. */
+export function imageFor(slug: string, color: string, view: View = "front"): string | undefined {
+  const key = (v: View) => `${slug}/${slugify(color)}/${v}`;
+  return photos.get(key(view)) ?? renders.get(key(view)) ?? photos.get(key("front")) ?? renders.get(key("front"));
+}

@@ -23,3 +23,20 @@ Without setup, orders stay in the visitor's browser (demo mode). To store them:
 ## Not built yet
 
 Sign-in, admin dashboard, server-side stock reduction, sitemap, Open Graph images.
+
+## Product pictures: 3D, renders and real photos
+
+Every product page has a viewer with Front, Right, Back and Left buttons, drag to turn, arrow keys and a Spin toggle.
+
+- **3D (default):** the garment is built in code (`src/3d/Garment.tsx`) and takes any colour in the product data. Add a colour or a product in `src/data/products.ts` and it works at once.
+- **Card and cart images:** `npm run render` (dev server running, Playwright with Chromium installed) writes `src/assets/renders/<product>__<color>__<front|back>.webp`. Run it again after adding colours or products, and commit the new files.
+- **Real photos override both.** Put them here, one folder per product and colour, named by view:
+
+```text
+src/assets/photos/<product-slug>/<color>/front.webp
+src/assets/photos/<product-slug>/<color>/right.webp
+src/assets/photos/<product-slug>/<color>/back.webp
+src/assets/photos/<product-slug>/<color>/left.webp
+```
+
+Example: `src/assets/photos/pullover-hoodie/sea/front.webp`. Colour folders are the colour name in lowercase. Missing views simply don't show; with no photos the 3D viewer is used. The page shows a Photos / 3D switch when both exist.

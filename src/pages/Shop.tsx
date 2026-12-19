@@ -2,6 +2,8 @@ import { brand } from "../data/brand";
 import { useSearchParams } from "react-router";
 import { ProductCard } from "../components/ProductCard";
 import { categories, products } from "../data/products";
+
+const allColors = [...new Map(products.flatMap((p) => p.colors).map((c) => [c.name, c])).values()];
 import { useStore } from "../store";
 
 export function Shop() {
@@ -10,6 +12,7 @@ export function Shop() {
   const query = params.get("q") ?? "";
   const category = params.get("category") ?? "";
   const sort = params.get("sort") ?? "";
+  const color = params.get("color") ?? "";
 
   const update = (key: string, value: string) =>
     setParams((prev) => {
@@ -19,7 +22,7 @@ export function Shop() {
     }, { replace: true });
 
   const list = products.filter(
-    (p) => (!category || p.category === category) && p.name.toLowerCase().includes(query.trim().toLowerCase()),
+    (p) => (!category || p.category === category) && (!color || p.colors.some((c) => c.name === color)) && p.name.toLowerCase().includes(query.trim().toLowerCase()),
   );
   if (sort) list.sort((a, b) => (a.price[currency] - b.price[currency]) * (sort === "low" ? 1 : -1));
 
@@ -39,9 +42,18 @@ export function Shop() {
           <option value="high">Price: high to low</option>
         </select>
       </div>
+      <div role="group" aria-label="Filter by color" className="mb-8 flex flex-wrap items-center gap-1 px-4 md:px-10">
+        <span className="mr-2 text-sm font-semibold">Color</span>
+        {allColors.map((c) => (
+          <button key={c.name} aria-label={c.name} aria-pressed={c.name === color} onClick={() => update("color", c.name === color ? "" : c.name)} className="group/swatch flex size-11 items-center justify-center">
+            <span style={{ background: c.hex }} className="size-6 rounded-full border border-line transition-transform duration-150 group-hover/swatch:scale-110 group-aria-pressed/swatch:ring-2 group-aria-pressed/swatch:ring-ink group-aria-pressed/swatch:ring-offset-2" />
+          </button>
+        ))}
+        {color && <span className="ml-2 text-sm text-muted">{color}</span>}
+      </div>
       {list.length ? (
         <div className="grid grid-cols-2 gap-x-3 gap-y-8 px-4 md:px-10 lg:grid-cols-3 lg:gap-x-6">
-          {list.map((p) => <ProductCard key={p.id} product={p} />)}
+          {list.map((p) => <ProductCard key={`${p.id}-${color}`} product={p} color={color} />)}
         </div>
       ) : (
         <div className="bg-soft p-8">

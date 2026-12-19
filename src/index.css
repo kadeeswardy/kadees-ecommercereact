@@ -12,6 +12,15 @@
   --font-display: "Bricolage Grotesque", sans-serif;
 }
 
+@keyframes fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.01ms !important; }
+}
+
 @layer base {
   body { @apply bg-paper font-sans text-ink; }
   h1, h2 { @apply font-display font-medium tracking-tight; }

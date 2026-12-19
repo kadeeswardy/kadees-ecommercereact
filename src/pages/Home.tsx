@@ -1,7 +1,7 @@
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { useRef } from "react";
 import { Link } from "react-router";
-import { Photo } from "../components/Photo";
+import { ProductImage } from "../components/ProductImage";
 import { ProductCard } from "../components/ProductCard";
 import { Reveal } from "../components/Reveal";
 import { ScrollText } from "../components/ScrollText";
@@ -25,8 +25,8 @@ export function Home() {
 
       <section ref={ref} className="grid lg:min-h-[44rem] lg:grid-cols-2">
         <Link to={`/product/${hero.slug}`} viewTransition className="relative block h-[62svh] overflow-hidden bg-soft lg:h-auto lg:order-2">
-          <motion.div style={{ y, scale: 1.16 }} className="absolute inset-0">
-            <Photo product={hero} sizes="(min-width: 1024px) 50vw, 100vw" eager className="h-full w-full" />
+          <motion.div style={{ y, scale: 1.05 }} className="absolute inset-0 p-6 lg:p-14">
+            <ProductImage product={hero} color="Stone" eager className="h-full w-full !aspect-auto" />
           </motion.div>
         </Link>
         <div className="flex flex-col justify-end gap-8 bg-sea px-4 py-10 text-paper md:px-10 lg:py-16">
@@ -71,7 +71,7 @@ export function Home() {
               <Link to={`/shop?category=${category}`} viewTransition className="group relative flex items-center justify-between py-7 font-display text-4xl font-medium capitalize md:text-7xl">
                 <span className="transition-transform duration-300 group-hover:translate-x-4 motion-reduce:transform-none">{category}</span>
                 <span className="hidden w-24 translate-x-6 opacity-0 transition duration-300 group-hover:translate-x-0 group-hover:opacity-100 md:block">
-                  <Photo product={cover(category)} sizes="96px" className="w-full" />
+                  <ProductImage product={cover(category)} color={cover(category).colors[0]!.name} className="w-full" />
                 </span>
                 <span aria-hidden className="text-3xl md:hidden">→</span>
               </Link>

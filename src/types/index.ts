@@ -3,6 +3,13 @@ export type Currency = "EGP" | "USD";
 export type Money = Record<Currency, number>;
 export type Category = "tees" | "shirts" | "hoodies" | "trousers";
 export type Size = "S" | "M" | "L" | "XL";
+export type GarmentKind = "tee" | "longsleeve" | "shirt" | "hoodie" | "trousers";
+export type View = "front" | "right" | "back" | "left";
+
+export interface GarmentOptions {
+  pocket?: boolean;
+  zip?: boolean;
+}
 
 export interface Color {
   name: string;
@@ -15,9 +22,9 @@ export interface Product {
   name: string;
   category: Category;
   description: string;
+  kind: GarmentKind;
+  options?: GarmentOptions;
   material: string;
-  /** Unsplash photo id */
-  photo: string;
   price: Money;
   colors: Color[];
   stock: Record<Size, number>;

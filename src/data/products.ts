@@ -1,19 +1,51 @@
 // DEMO CATALOGUE: names, prices, materials and stock are samples. Replace before launch.
-import type { Color, Product } from "../types/index.js";
+import type { Category, Color, GarmentKind, GarmentOptions, Product, Size } from "../types/index.js";
 
-const color = (name: string, hex: string): Color[] => [{ name, hex }];
+const palette = {
+  White: "#f4f1ea",
+  Ink: "#25252a",
+  Sand: "#d6c7a8",
+  Sea: "#0e4a56",
+  Clay: "#b4573c",
+  Olive: "#5c6040",
+  Stone: "#b9b3a6",
+  Sky: "#9fb8c9",
+} as const;
 
+const colors = (...names: (keyof typeof palette)[]): Color[] => names.map((name) => ({ name, hex: palette[name] }));
 const price = (egp: number, usd: number) => ({ EGP: egp * 100, USD: usd * 100 });
+const stock = (s: number, m: number, l: number, xl: number): Record<Size, number> => ({ S: s, M: m, L: l, XL: xl });
 
-// Photos: free Unsplash License, hotlinked from images.unsplash.com.
-export const products: Product[] = [
-  { id: "tee-01", slug: "everyday-tee", name: "Everyday Tee", category: "tees", material: "Cotton", photo: "photo-1581655353564-df123a1eb820", description: "A crew-neck tee with a regular fit.", price: price(350, 7), colors: color("White", "#ffffff"), stock: { S: 6, M: 10, L: 8, XL: 3 } },
-  { id: "tee-02", slug: "heavy-tee", name: "Heavy Tee", category: "tees", material: "Cotton", photo: "photo-1610502778270-c5c6f4c7d575", description: "A thicker crew-neck tee.", price: price(450, 9), colors: color("Ink", "#2a2a2e"), stock: { S: 0, M: 4, L: 5, XL: 2 } },
-  { id: "shirt-01", slug: "brown-jacket", name: "Brown Jacket", category: "shirts", material: "Cotton twill", photo: "photo-1591047139829-d91aecb6caea", description: "A bomber-style layer.", price: price(850, 17), colors: color("Brown", "#7a5438"), stock: { S: 3, M: 5, L: 4, XL: 0 } },
-  { id: "shirt-02", slug: "weekend-shirt", name: "Weekend Shirt", category: "shirts", material: "Linen blend", photo: "photo-1564584217132-2271feaeb3c5", description: "A light shirt for warm days.", price: price(700, 14), colors: color("Grey", "#9a9a9a"), stock: { S: 4, M: 4, L: 4, XL: 4 } },
-  { id: "hoodie-01", slug: "pullover-hoodie", name: "Pullover Hoodie", category: "hoodies", material: "Cotton fleece", photo: "photo-1620799140188-3b2a02fd9a77", description: "An easy pullover hoodie.", price: price(950, 19), colors: color("White", "#ffffff"), stock: { S: 2, M: 7, L: 7, XL: 3 } },
-  { id: "trouser-01", slug: "black-jeans", name: "Black Jeans", category: "trousers", material: "Denim", photo: "photo-1718252540617-6ecda2b56b57", description: "Everyday black jeans.", price: price(800, 16), colors: color("Black", "#111111"), stock: { S: 5, M: 6, L: 5, XL: 2 } },
+interface Row {
+  id: string;
+  name: string;
+  category: Category;
+  kind: GarmentKind;
+  options?: GarmentOptions;
+  material: string;
+  description: string;
+  price: ReturnType<typeof price>;
+  colors: Color[];
+  stock: Record<Size, number>;
+}
+
+const rows: Row[] = [
+  { id: "tee-01", name: "Everyday Tee", category: "tees", kind: "tee", material: "Cotton", description: "A crew-neck tee with a regular fit.", price: price(350, 7), colors: colors("White", "Ink", "Sand", "Sea", "Clay"), stock: stock(6, 10, 8, 3) },
+  { id: "tee-02", name: "Heavy Tee", category: "tees", kind: "tee", material: "Heavyweight cotton", description: "A thicker crew-neck tee.", price: price(450, 9), colors: colors("Ink", "Olive", "Stone", "Sea"), stock: stock(0, 4, 5, 2) },
+  { id: "tee-03", name: "Pocket Tee", category: "tees", kind: "tee", options: { pocket: true }, material: "Cotton", description: "A crew-neck tee with a chest pocket.", price: price(400, 8), colors: colors("White", "Sand", "Clay", "Ink"), stock: stock(5, 7, 6, 2) },
+  { id: "tee-04", name: "Long Sleeve Tee", category: "tees", kind: "longsleeve", material: "Cotton", description: "A crew-neck tee with long sleeves.", price: price(500, 10), colors: colors("White", "Ink", "Olive", "Clay"), stock: stock(3, 6, 6, 1) },
+  { id: "shirt-01", name: "Weekend Shirt", category: "shirts", kind: "shirt", material: "Linen blend", description: "A light shirt for warm days.", price: price(700, 14), colors: colors("Sand", "White", "Sea", "Olive"), stock: stock(4, 4, 4, 4) },
+  { id: "shirt-02", name: "Pocket Shirt", category: "shirts", kind: "shirt", options: { pocket: true }, material: "Cotton poplin", description: "A button-up shirt with a chest pocket.", price: price(750, 15), colors: colors("White", "Sky", "Ink"), stock: stock(2, 5, 5, 3) },
+  { id: "shirt-03", name: "Linen Overshirt", category: "shirts", kind: "shirt", options: { pocket: true }, material: "Linen", description: "A relaxed overshirt to wear open or buttoned.", price: price(900, 18), colors: colors("Stone", "Olive", "Clay"), stock: stock(3, 5, 4, 0) },
+  { id: "hoodie-01", name: "Pullover Hoodie", category: "hoodies", kind: "hoodie", material: "Cotton fleece", description: "An easy pullover hoodie.", price: price(950, 19), colors: colors("Stone", "Ink", "Sea", "Clay"), stock: stock(2, 7, 7, 3) },
+  { id: "hoodie-02", name: "Zip Hoodie", category: "hoodies", kind: "hoodie", options: { zip: true }, material: "Cotton fleece", description: "A full-zip hoodie.", price: price(1050, 21), colors: colors("Ink", "Stone", "Olive"), stock: stock(3, 6, 5, 2) },
+  { id: "trouser-01", name: "Straight Trousers", category: "trousers", kind: "trousers", material: "Cotton twill", description: "Straight-leg trousers for every day.", price: price(800, 16), colors: colors("Ink", "Sand", "Olive"), stock: stock(5, 6, 5, 2) },
+  { id: "trouser-02", name: "Easy Trousers", category: "trousers", kind: "trousers", material: "Cotton", description: "Soft trousers with a relaxed leg.", price: price(750, 15), colors: colors("Stone", "Ink", "Sand"), stock: stock(4, 6, 6, 3) },
 ];
+
+const slugify = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+export const products: Product[] = rows.map((row) => ({ ...row, slug: slugify(row.name) }));
 
 export const shippingFee = price(60, 2);
 export const sizes = ["S", "M", "L", "XL"] as const;
