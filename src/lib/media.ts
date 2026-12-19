@@ -32,20 +32,6 @@ export function photosFor(slug: string, color: string): Partial<Record<View, str
   return found;
 }
 
-/** Hotlinked Unsplash photos (free Unsplash License), shown for every colour of a product. */
-const unsplash: Record<string, string> = {
-  "everyday-tee": "photo-1581655353564-df123a1eb820",
-  "heavy-tee": "photo-1610502778270-c5c6f4c7d575",
-  "weekend-shirt": "photo-1564584217132-2271feaeb3c5",
-  "linen-overshirt": "photo-1591047139829-d91aecb6caea",
-  "pullover-hoodie": "photo-1620799140188-3b2a02fd9a77",
-  "straight-trousers": "photo-1718252540617-6ecda2b56b57",
-};
-for (const [slug, id] of Object.entries(unsplash)) {
-  const key = `${slug}/any/front`;
-  if (!photos.has(key)) photos.set(key, `https://images.unsplash.com/${id}?auto=format&fit=crop&w=900&h=1125&q=75`);
-}
-
 /** A real photo for this colour (or shared by all colours of the product), if one was added. */
 export function photoFor(slug: string, color: string, view: View = "front"): string | undefined {
   return photos.get(`${slug}/${slugify(color)}/${view}`) ?? photos.get(`${slug}/any/${view}`);

@@ -83,7 +83,7 @@ export function ProductViewer({ product, color }: { product: Product; color: Col
           control.target.current = Math.round(control.target.current / (Math.PI / 2)) * (Math.PI / 2);
         }}
         style={{ touchAction: "pan-y" }}
-        className={`relative aspect-[4/5] select-none overflow-hidden bg-soft outline-offset-2 ${use3d ? "cursor-grab active:cursor-grabbing" : ""}`}
+        className={`relative aspect-[4/5] select-none overflow-hidden bg-[radial-gradient(ellipse_at_50%_35%,#f7f3ec,#e4dac8)] outline-offset-2 ${use3d ? "cursor-grab active:cursor-grabbing" : ""}`}
       >
         {showPhotos ? (
           <img key={photoView} src={photos[photoView]} alt={`${product.name}, ${color.name}, ${labels[photoView].toLowerCase()} view`} width={600} height={750} className="size-full animate-[fade_300ms_ease-out] object-cover" />

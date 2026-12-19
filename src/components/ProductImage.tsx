@@ -20,7 +20,7 @@ export function ProductImage({ product, color, view = "front", eager = false, cl
   };
 
   return (
-    <div className={`relative aspect-[4/5] bg-soft ${className}`}>
+    <div className={`relative aspect-[4/5] bg-[radial-gradient(ellipse_at_50%_35%,#f7f3ec,#e4dac8)] ${className}`}>
       {src ? (
         <img
           ref={ref}

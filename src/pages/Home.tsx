@@ -1,5 +1,5 @@
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
-import { useRef } from "react";
+import { lazy, Suspense, useRef } from "react";
 import { Link } from "react-router";
 import { ProductImage } from "../components/ProductImage";
 import { ProductCard } from "../components/ProductCard";
@@ -7,6 +7,9 @@ import { Reveal } from "../components/Reveal";
 import { ScrollText } from "../components/ScrollText";
 import { brand } from "../data/brand";
 import { categories, products } from "../data/products";
+
+const Scene = lazy(() => import("../3d/Scene"));
+const heroControl = { target: { current: 0 }, spin: { current: true } };
 
 const headline = ["Easy", "clothes", "for", "hot", "days."];
 const hero = products.find((p) => p.id === "hoodie-01")!;
@@ -24,9 +27,12 @@ export function Home() {
       <meta name="description" content="Tees, shirts, hoodies and trousers for every day." />
 
       <section ref={ref} className="grid lg:min-h-[44rem] lg:grid-cols-2">
-        <Link to={`/product/${hero.slug}`} viewTransition className="relative block h-[62svh] overflow-hidden bg-soft lg:h-auto lg:order-2">
-          <motion.div style={{ y, scale: 1.05 }} className="absolute inset-0 p-6 lg:p-14">
-            <ProductImage product={hero} color="Stone" eager className="h-full w-full !aspect-auto" />
+        <Link to={`/product/${hero.slug}`} viewTransition className="relative block h-[62svh] overflow-hidden bg-[radial-gradient(ellipse_at_50%_35%,#f7f3ec,#e4dac8)] lg:h-auto lg:order-2">
+          <motion.div style={{ y }} className="absolute inset-0">
+            <ProductImage product={hero} color="Stone" eager className="absolute inset-0 !aspect-auto" />
+            <Suspense fallback={null}>
+              <Scene kind={hero.kind} color={hero.colors[0]!.hex} options={hero.options} control={heroControl} instant={Boolean(reduced)} onView={() => undefined} onReady={() => undefined} />
+            </Suspense>
           </motion.div>
         </Link>
         <div className="flex flex-col justify-end gap-8 bg-sea px-4 py-10 text-paper md:px-10 lg:py-16">

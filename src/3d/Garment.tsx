@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 import * as THREE from "three";
 import type { GarmentKind, GarmentOptions } from "../types";
+import { fabricNormal } from "./fabric";
 
 type Pt = [number, number];
 
@@ -73,19 +74,22 @@ function pocket(cx: number, cy: number, w: number, h: number, shade = 0.9): Part
   return { geometry: slab(softShape(rect(cx, cy, w, h), 0.06), 0.02, 0.04), shade, position: [0, 0, FRONT - 0.06] };
 }
 
+const hem = (width: number, y: number, back = false): Part => ({ geometry: slab(softShape(rect(0, y, width, 0.07), 0.025), 0.02, 0.035), shade: 0.92, position: [0, 0, back ? -(FRONT - 0.05) : FRONT - 0.05] });
+
 const neckFill = (): Part => ({ geometry: slab(softShape(rect(0, 1.05, 0.95, 0.5), 0.06), 0.02, 0.04), shade: 0.82, position: [0, 0, -0.2] });
 
 function build(kind: GarmentKind, options: GarmentOptions = {}): Part[] {
   if (kind === "tee") {
     const outline = symmetric([[0, 0.9], [0.4, 1.2], [1.0, 1.08], [1.64, 0.52], [1.4, 0.08], [0.88, 0.36], [0.86, -1.25], [0, -1.25]]);
     const parts: Part[] = [{ geometry: slab(softShape(outline, 0.12)), shade: 1 }, neckFill(), neckBand(true), neckBand(false)];
+    parts.push(hem(1.5, -1.12), hem(1.5, -1.12, true));
     if (options.pocket) parts.push(pocket(0.48, 0.3, 0.4, 0.44));
     return parts;
   }
 
   if (kind === "longsleeve") {
     const outline = symmetric([[0, 0.9], [0.4, 1.2], [1.0, 1.08], [1.28, 0.9], [1.6, -0.74], [1.3, -0.84], [0.92, 0.3], [0.9, -1.25], [0, -1.25]]);
-    return [{ geometry: slab(softShape(outline, 0.12)), shade: 1 }, neckFill(), neckBand(true), neckBand(false)];
+    return [{ geometry: slab(softShape(outline, 0.12)), shade: 1 }, neckFill(), neckBand(true), neckBand(false), hem(1.55, -1.17), hem(1.55, -1.17, true)];
   }
 
   if (kind === "shirt") {
@@ -120,6 +124,7 @@ function build(kind: GarmentKind, options: GarmentOptions = {}): Part[] {
       { geometry: new THREE.TorusGeometry(0.34, 0.095, 14, 44), shade: 0.97, position: [0, 1.08, 0.36], rotation: [0, 0, 0] },
       { geometry: new THREE.CircleGeometry(0.3, 36), shade: 0.45, flat: true, position: [0, 1.08, 0.37] },
     ];
+    parts.push(hem(1.6, -1.12, false), hem(1.6, -1.12, true));
     if (options.zip) {
       parts.push({ geometry: new THREE.BoxGeometry(0.05, 1.95, 0.03), shade: 0.55, flat: true, position: [0, 0.0, 0.44] });
       parts.push({ geometry: new THREE.BoxGeometry(0.1, 0.18, 0.05), shade: 1.5, flat: true, position: [0, 0.62, 0.45] });
@@ -170,7 +175,7 @@ export function Garment({ kind, color, options }: GarmentProps) {
         const tint = base.clone().multiplyScalar(Math.min(shade, 1.6));
         material = flat
           ? new THREE.MeshStandardMaterial({ color: tint, roughness: 0.6 })
-          : new THREE.MeshPhysicalMaterial({ color: tint, roughness: 0.92, sheen: 1, sheenRoughness: 0.55, sheenColor: tint.clone().lerp(new THREE.Color("#ffffff"), 0.35) });
+          : new THREE.MeshPhysicalMaterial({ color: tint, roughness: 0.95, sheen: 1, sheenRoughness: 0.5, sheenColor: tint.clone().lerp(new THREE.Color("#ffffff"), 0.4), normalMap: fabricNormal(), normalScale: new THREE.Vector2(0.9, 0.9) });
         shades.set(key, material);
       }
       return material;
