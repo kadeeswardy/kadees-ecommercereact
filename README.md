@@ -9,7 +9,7 @@ npm test
 npm run build
 ```
 
-The catalogue in `src/data/products.ts` is demo data. Product pictures are generated 3D renders until you add real photos (see below).
+The catalogue in `src/data/products.ts` is demo data. Each product shows a free Pexels photo in its first colour (hotlinked, credit not required); other colours use generated 3D renders. Replace them with your own photos (see below).
 
 ## Orders with Firebase
 
