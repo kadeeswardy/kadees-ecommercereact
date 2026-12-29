@@ -40,3 +40,7 @@ src/assets/photos/<product-slug>/<color>/left.webp
 ```
 
 Example: `src/assets/photos/pullover-hoodie/sea/front.webp`. One photo for all colours of a product also works: `src/assets/photos/pullover-hoodie/front.webp`. Colour folders are the colour name in lowercase. Missing views simply don't show; with no photos the 3D viewer is used. The page shows a Photos / 3D switch when both exist.
+
+## Lookbook
+
+Outfits live in `src/data/looks.ts`: each piece has an image box and a hotspot position, both as percentages of the stage. Change a piece, a colour or a position there. The outfit is composed from the studio renders, so run `npm run render` after adding colours.

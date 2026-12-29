@@ -66,3 +66,8 @@ export function imageFor(slug: string, color: string, view: View = "front"): str
   const key = (v: View) => `${slug}/${slugify(color)}/${v}`;
   return photoFor(slug, color, view) ?? renders.get(key(view)) ?? photoFor(slug, color, "front") ?? renders.get(key("front"));
 }
+
+/** The generated studio render for one colour and view. */
+export function renderFor(slug: string, color: string, view: View = "front"): string | undefined {
+  return renders.get(`${slug}/${slugify(color)}/${view}`);
+}

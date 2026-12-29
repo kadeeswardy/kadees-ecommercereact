@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { useParams, useSearchParams } from "react-router";
 import { ProductViewer } from "../components/ProductViewer";
+import { Carousel } from "../components/Carousel";
+import { Magnetic } from "../components/Magnetic";
 import { ProductCard } from "../components/ProductCard";
 import { Empty, Stamp } from "../components/ui";
 import { brand } from "../data/brand";
@@ -18,7 +20,7 @@ function Details({ product }: { product: Product }) {
   const [added, setAdded] = useState(false);
   const saved = wishlist.includes(product.id);
   const price = formatMoney(product.price[currency], currency);
-  const more = products.filter((p) => p.id !== product.id).slice(0, 3);
+  const more = products.filter((p) => p.id !== product.id && p.category !== product.category).concat(products.filter((p) => p.id !== product.id && p.category === product.category)).slice(0, 8);
   const label = added ? "Added to bag ✓" : size ? "Add to bag" : "Choose a size";
   const jsonLd = {
     "@context": "https://schema.org",
@@ -51,7 +53,7 @@ function Details({ product }: { product: Product }) {
         </div>
         <div className="flex flex-col items-start gap-6 self-start px-4 py-8 md:sticky md:top-24 md:px-10">
           <Stamp>{size ? `${size} / ${product.material}` : product.material}</Stamp>
-          <h1 className="text-5xl">{product.name}</h1>
+          <h1 className="text-5xl md:text-6xl">{product.name}</h1>
           <p className="text-2xl">{price}</p>
           <p>{product.description}</p>
           <fieldset>
@@ -71,7 +73,7 @@ function Details({ product }: { product: Product }) {
             </div>
           </fieldset>
           <p aria-live="polite" className="text-sm text-muted">{size ? `${product.stock[size]} in stock` : "Choose a size to continue."}</p>
-          <button className="btn w-full max-md:hidden" disabled={!size} onClick={addToBag}>{label}</button>
+          <Magnetic className="w-full max-md:hidden"><button className="btn w-full" disabled={!size} onClick={addToBag}>{label}</button></Magnetic>
           <button className="min-h-11 text-sm underline underline-offset-4" aria-pressed={saved} onClick={() => toggleWish(product.id)}>{saved ? "Remove from saved" : "Save for later"}</button>
           <p className="border-t border-line pt-4 text-sm text-muted">Pay with cash when your order arrives.</p>
         </div>
@@ -79,9 +81,9 @@ function Details({ product }: { product: Product }) {
 
       <section className="px-4 pt-20 md:px-10">
         <h2 className="mb-8 text-4xl md:text-5xl">More to wear</h2>
-        <div className="grid grid-cols-2 gap-x-3 gap-y-8 lg:grid-cols-3 lg:gap-x-6">
+        <Carousel label="More to wear">
           {more.map((p) => <ProductCard key={p.id} product={p} />)}
-        </div>
+        </Carousel>
       </section>
 
       <div className="fixed inset-x-0 bottom-0 z-10 flex items-center gap-3 border-t border-line bg-paper p-3 md:hidden">

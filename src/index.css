@@ -1,15 +1,17 @@
 @import "tailwindcss";
 
 @theme {
-  --color-paper: #faf8f4;
-  --color-ink: #121212;
-  --color-sea: #0e4a56;
-  --color-muted: #6b665c;
-  --color-line: #ddd6c8;
-  --color-soft: #ece4d6;
+  --color-paper: #faf9f6;
+  --color-ink: #111111;
+  --color-sea: #2e2620;
+  --color-earth: #8b6a4f;
+  --color-sand: #d9cdb8;
+  --color-muted: #6e685d;
+  --color-line: #e4dfd3;
+  --color-soft: #efebe2;
   --color-sale: #b42318;
-  --font-sans: "Manrope", sans-serif;
-  --font-display: "Bricolage Grotesque", sans-serif;
+  --font-sans: "Inter", "Helvetica Neue", sans-serif;
+  --font-display: "Fraunces", Georgia, serif;
 }
 
 @keyframes fade {
@@ -23,7 +25,7 @@
 
 @layer base {
   body { @apply bg-paper font-sans text-ink; }
-  h1, h2 { @apply font-display font-medium tracking-tight; }
+  h1, h2 { @apply font-display font-semibold tracking-tight; }
   h3 { @apply font-medium; }
   :focus-visible { outline: 3px solid var(--color-ink); outline-offset: 2px; }
   button { cursor: pointer; }
@@ -42,4 +44,12 @@
 
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
+
+@utility glass {
+  @apply border border-white/60 bg-paper/65 backdrop-blur-xl backdrop-saturate-150;
+}
+
+@utility studio {
+  background: radial-gradient(ellipse at 50% 30%, #f8f5ee, #e6dece);
 }

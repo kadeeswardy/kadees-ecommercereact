@@ -14,6 +14,8 @@ interface Store {
   wishlist: string[];
   orders: Order[];
   bagOpen: boolean;
+  quickView: string | null;
+  setQuickView: (id: string | null) => void;
   setCurrency: (currency: Currency) => void;
   setBagOpen: (bagOpen: boolean) => void;
   add: (line: CartLine) => void;
@@ -30,6 +32,8 @@ export const useStore = create<Store>()(
       wishlist: [],
       orders: [],
       bagOpen: false,
+      quickView: null,
+      setQuickView: (quickView) => set({ quickView }),
       setCurrency: (currency) => set({ currency }),
       setBagOpen: (bagOpen) => set({ bagOpen }),
       add: (line) =>
