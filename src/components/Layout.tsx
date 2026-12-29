@@ -31,6 +31,7 @@ export function Layout() {
               ))}
             </div>
             <NavLink to="/shop" end className={`${navClass({ isActive: false })} md:hidden`}>Shop</NavLink>
+            <NavLink to="/lookbook" className={`${navClass({ isActive: false })} max-sm:hidden`}>Lookbook</NavLink>
           </div>
           <Link to="/" aria-label={`${brand.name}, home`} className="py-3 font-display text-2xl font-semibold tracking-[0.24em]">{wordmark}</Link>
           <div className="flex items-center justify-end gap-4">
@@ -48,6 +49,7 @@ export function Layout() {
         <div className="flex flex-wrap items-center justify-between gap-4 px-4 py-8 text-sm md:px-10">
           <p>{brand.name}. Demo store: sample products and prices.</p>
           <div className="flex items-center gap-5">
+            <NavLink to="/lookbook" className={navClass}>Lookbook</NavLink>
             <NavLink to="/orders" className={navClass}>Your orders</NavLink>
             <label>Currency{" "}
               <select value={currency} onChange={(e) => setCurrency(e.target.value as Currency)} className="min-h-11 bg-sea text-paper">

@@ -44,3 +44,10 @@ Example: `src/assets/photos/pullover-hoodie/sea/front.webp`. One photo for all c
 ## Lookbook
 
 Outfits live in `src/data/looks.ts`: each piece has an image box and a hotspot position, both as percentages of the stage. Change a piece, a colour or a position there. The outfit is composed from the studio renders, so run `npm run render` after adding colours.
+
+## Lookbook gallery (`/lookbook`)
+
+`src/components/gallery/` holds the gallery: staggered parallax columns, a curtain reveal, hover swap between the lifestyle photo and the studio shot, "Shop the look" hotspots, and a full-screen lightbox with a loupe, click-to-zoom, keyboard and swipe navigation.
+
+- **Your own photos:** edit `src/data/gallery.ts`. Each entry has `src` (lifestyle) and `detail` (studio). Use 3:4 or 4:5 images and they are never stretched.
+- **Hotspots:** only catalogue products can be hotspots. Open `/lookbook?edit` and click the campaign photo to read the coordinates, then paste them into the entry.

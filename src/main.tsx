@@ -9,6 +9,7 @@ import "./index.css";
 import { Cart } from "./pages/Cart";
 import { Checkout } from "./pages/Checkout";
 import { Home } from "./pages/Home";
+import { LookbookPage } from "./pages/LookbookPage";
 import { Orders, Wishlist } from "./pages/Lists";
 import { ProductPage } from "./pages/ProductPage";
 import { Render } from "./pages/Render";
@@ -21,6 +22,7 @@ const router = createBrowserRouter([
     children: [
       { path: "/", element: <Home /> },
       { path: "/shop", element: <Shop /> },
+      { path: "/lookbook", element: <LookbookPage /> },
       { path: "/product/:slug", element: <ProductPage /> },
       { path: "/cart", element: <Cart /> },
       { path: "/checkout", element: <Checkout /> },
